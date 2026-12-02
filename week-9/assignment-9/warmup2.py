@@ -5,8 +5,7 @@ response = requests.get(url)
 # print("Status code:", response.status_code)
 
 data = response.json()
-try:
-    print(f'Name: {data["name"]} \nAge: {data["age"]} ')
-    print(f'Birthday : {data["birthday"]}')
-except KeyError:
-    print(f'Birthday : Not available')
+
+print(f"Name: {data['name']}")
+print(f"Predicted age: {data['age']}")
+print(f"Birthday: {data.get('birthday', 'Not available')}")
