@@ -7,9 +7,13 @@ API_URL = "https://openlibrary.org/search.json"
 def fetch_data():
     """Fetch data from the API. Returns a list of dictionaries."""
     params = {"q": "python", "limit": 10}
-    response = requests.get(API_URL, params=params)
-    response.raise_for_status()
-    return response.json()
+    try:
+        response = requests.get(API_URL, params=params)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as e:
+        print(f"Error: could not fetch data: {e}")
+        return[]
 
 
 def process_data(data):
@@ -40,7 +44,12 @@ def main():
     print(records[:3])
    # print(type(data))
     #print(data.keys())
+    if not records:
+        print("No data returned.")
+        return
 
+    print(f"Fetched {len(records)} records.")
+    print(records[0])
 
 if __name__ == "__main__":
     main()
