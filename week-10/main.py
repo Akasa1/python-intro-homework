@@ -12,9 +12,20 @@ def fetch_data():
     return response.json()
 
 
-def process_data(records):
+def process_data(data):
     """Extract or transform the fields you need. Returns a list of dictionaries."""
-    pass
+    records = data.get("docs", [])
+    result = []
+    
+    for record in records:
+        authors = record.get("author_name", ["Unknown"])
+        result.append({
+            "title": record.get("title", "Unknown"),
+            "author": authors[0] if authors else "Unknown",
+            "year": record.get("first_publish_year", "Unknown"),
+        })
+        
+    return result
 
 
 def display_results(results):
@@ -25,7 +36,8 @@ def display_results(results):
 def main():
     """Entry point for the CLI tool."""
     data = fetch_data()
-    print(data)
+    records = process_data(data)
+    print(records[:3])
    # print(type(data))
     #print(data.keys())
 
