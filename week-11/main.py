@@ -1,4 +1,6 @@
 import csv
+from datetime import datetime
+import os
 import requests
 
 API_URL = "https://openlibrary.org/search.json"
@@ -64,18 +66,22 @@ def display_results(results):
         print("-" * 40)
 
 
-def export_to_csv(records, filename):
-    """Export a list of dicts to a CSV file."""
+def export_to_csv(records, output_dir="exports"):
+    """Export a list of dicts to a timestamped CSV file inside output_dir."""
     if not records:
         print("No records to export.")
         return
 
+    os.makedirs(output_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filepath = os.path.join(output_dir, f"books_{timestamp}.csv")
+
     fieldnames = list(records[0].keys())
-    with open(filename, "w", newline="") as f:
+    with open(filepath, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(records)
-    print(f"Exported {len(records)} records to {filename}.")
+    print(f"Exported {len(records)} records to {filepath}.")
 
 
 def main():
@@ -91,7 +97,7 @@ def main():
 
     records = process_data(data)
     display_results(records)
-    export_to_csv(records, "books.csv")
+    export_to_csv(records)
 
 
 if __name__ == "__main__":
