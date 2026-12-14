@@ -1,56 +1,28 @@
-# python-intro-homework
+# Open Library Book Search CLI
 
-This is your homework repository for the Python Intro course. Each week you'll add your assignment here alongside starter data files provided by the course.
+A Python command-line application that queries the **[Open Library Search API](https://openlibrary.org/dev/docs/api/search)** (`https://openlibrary.org/search.json`) by book title, author, or topic, cleans and validates the returned JSON records, prints formatted results to the terminal, and exports the cleaned dataset to a timestamped CSV file.
 
-## Repository Structure
+**Extension Track Chosen:** Option B — Data Pipeline & CSV Export
 
-```
-python-intro-homework/
-  week-1/
-    data/               ← starter files provided for you
-  week-2/
-    data/
-  ...
-  week-7/
-    data/
-      expenses.csv
-      notes.txt
-      students.csv
-    assignment-7/       ← your work goes here
-      warmup1.py
-      warmup2.py
-      ...
-```
+## Setup & Installation
 
-Each week's `data/` folder contains any files your assignments need — CSVs, text files, and other resources. **Do not edit files in `data/`.** Your work lives in your `assignment-[#]` folder. Blank folders have a `.gitkeep` — don't worry about deleting this, it's just a placeholder.
-
-## Your Workflow Each Week
-
-1. Pull the latest from `main` so you have the week's data files:
+1. **Clone the repository and navigate into the project folder:**
    ```bash
-   git checkout main
-   git pull origin main
-   ```
-2. Create a new branch for the week's assignment:
-   ```bash
-   git checkout -b assignment-[#]
-   ```
-3. Create your working folder inside the week's folder:
-   ```bash
-   mkdir week-[#]/assignment-[#]
-   cd week-[#]/assignment-[#]
-   ```
-4. Write your code there. Reference data files using a relative path — for example:
-   ```python
-   with open("../data/expenses.csv", "r") as file:
-       ...
-   ```
-   The `..` moves up one level from your `assignment-[#]` folder to the `week-[#]` folder, then into `data/`. Each week's assignment instructions will show you the exact paths to use.
+   git clone <your-repo-url>
+   cd <your-repo-folder>
 
-5. Commit and push your branch, then open a pull request from `assignment-[#]` into `main`. Submit the PR link (not the repo link) in the LMS.
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install requests
+python main.py
+Enter a book title, author, or topic to search: python programming
 
-## What to Submit
+10 book(s) found:
+----------------------------------------
+Python Crash Course
+  Author: Eric Matthes
+  First Published: 2015
+----------------------------------------
+...
+Exported 10 records to books.csv.
 
-Your pull request should contain only your `.py` files and any output files your programs generate (like `food_report.txt`). It should not include changes to files in `data/`.
-
-The PR URL should look like `github.com/your-username/python-intro-homework/pull/[number]`, *not the link to your repo homepage*.
