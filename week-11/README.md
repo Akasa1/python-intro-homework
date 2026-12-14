@@ -39,3 +39,6 @@ Python Crash Course
 ...
 Exported 10 records to books.csv.
 
+## video link 
+https://youtu.be/SdsXG8DivKI
+
